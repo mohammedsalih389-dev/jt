@@ -6,8 +6,8 @@
 <title>Job Tracker</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://job-tracker-oil7.netlify.app; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Jobs">
@@ -35,7 +35,7 @@ window.JT_PWA = true;
     if (document.querySelector(".login")) return;
     const box = document.createElement("div");
     box.className = "login";
-    box.innerHTML = '<form id="jtLogin"><img src="icons/icon-192.png" alt=""><h1>Job Tracker</h1><p>اكتب كلمة السر عشان تفتح بياناتك.</p>'
+    box.innerHTML = '<form id="jtLogin"><img src="icons/icon-192.png?v=2" alt=""><h1>Job Tracker</h1><p>اكتب كلمة السر عشان تفتح بياناتك.</p>'
       + '<label for="jtPass" class="sub" style="text-align:start">كلمة السر</label><input id="jtPass" type="password" autocomplete="current-password" required>'
       + '<button class="solid" type="submit" id="jtGo">دخول</button><p class="err" id="jtErr"></p></form>';
     document.body.appendChild(box);
@@ -182,7 +182,7 @@ select,input{min-height:44px;padding:0 10px;border-radius:6px;border:1px solid v
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <span class="mark" aria-hidden="true"><svg class="ic"><use href="#i-work"/></svg></span>
+      <span class="mark logo" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="jtl-b1" x1=".07" y1=".25" x2=".93" y2=".75"><stop offset="0" stop-color="#4fb3ff"/><stop offset="1" stop-color="#0e62c9"/></linearGradient><linearGradient id="jtl-b2" x1=".07" y1=".25" x2=".93" y2=".75"><stop offset="0" stop-color="#1f86ea"/><stop offset="1" stop-color="#0a4aa0"/></linearGradient><linearGradient id="jtl-gr" x1=".07" y1=".25" x2=".93" y2=".75"><stop offset="0" stop-color="#5ee08f"/><stop offset="1" stop-color="#0f8a44"/></linearGradient><filter id="jtl-ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#00214d" flood-opacity=".38"/></filter><filter id="jtl-ds2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-color="#00214d" flood-opacity=".45"/></filter></defs><g filter="url(#jtl-ds)"><circle cx="46" cy="54" r="40" fill="url(#jtl-b2)"/></g><circle cx="46" cy="54" r="30" fill="#eaf5ff"/><circle cx="46" cy="54" r="21" fill="url(#jtl-b1)"/><circle cx="46" cy="54" r="11.5" fill="#eaf5ff"/><circle cx="46" cy="54" r="5" fill="url(#jtl-b2)"/><g filter="url(#jtl-ds2)"><path d="M47 53L84 16" stroke="#0a2f6b" stroke-width="5.5" stroke-linecap="round"/><path d="M76.5 9.5l4 9 9 4 6-6-9-4-4-9z" fill="url(#jtl-gr)"/><path d="M47 53l9.5-2.5-7-7z" fill="#0a2f6b"/></g></svg></span>
       <div>
         <h1>Job Tracker</h1>
         <p class="tag">منصتك الذكية لإدارة رحلة التوظيف</p>
@@ -1072,17 +1072,20 @@ let DK=null,permChecked=false,notifOn=false,trayOn=false,fullSt='',scOn=false,tr
 const WINOPT={width:1200,height:840,minWidth:380,minHeight:560};
 const CVDIR='~/Documents/BIM Career Agent/05_Tailored_CVs/';
 function drawIcon(n){
-  // Glass briefcase on Claude orange (same drawing as the app icons), on a 100-unit grid.
-  const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.scale(n/100,n/100);
-  x.beginPath();x.roundRect(0,0,100,100,22);x.save();x.clip();
-  let g=x.createLinearGradient(0,0,0,100);g.addColorStop(0,'#ea9a79');g.addColorStop(1,'#bf5634');x.fillStyle=g;x.fillRect(0,0,100,100);
-  g=x.createRadialGradient(30,0,0,30,0,90);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,100,100);
-  x.shadowColor='rgba(90,36,18,.35)';x.shadowBlur=5*n/100;x.shadowOffsetY=2.5*n/100;
-  x.lineCap='round';x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=4;x.stroke(new Path2D('M38 33v-5a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v5'));
-  g=x.createLinearGradient(0,33,0,78);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,.18)');
-  x.beginPath();x.roundRect(17,33,66,45,11);x.fillStyle=g;x.fill();x.shadowColor='transparent';x.lineWidth=1.6;x.stroke();
-  x.strokeStyle='rgba(255,255,255,.75)';x.beginPath();x.moveTo(17,52);x.lineTo(83,52);x.stroke();
-  x.fillStyle='#fff';x.beginPath();x.roundRect(44,48,12,9,3);x.fill();x.restore();
+  // The app icon: a blue target with a green-fletched arrow (same drawing as icons/icon-*.png), on a 100-unit grid.
+  const k=n/100,f=n<=48?1:.92,t=(1-f)*50,M=[k*f,0,0,k*f,k*t,k*t];
+  const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.setTransform(...M);
+  const lin=(o,x1,y1,x2,y2,a,b)=>{const g=o.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,a);g.addColorStop(1,b);return g};
+  const dot=(r,fill)=>{x.beginPath();x.arc(46,54,r,0,Math.PI*2);x.fillStyle=fill;x.fill()};
+  x.save();x.shadowColor='rgba(0,33,77,.38)';x.shadowBlur=3.6*k*f;x.shadowOffsetY=1.6*k*f;
+  dot(40,lin(x,11.6,34,80.4,74,'#1f86ea','#0a4aa0'));x.restore();
+  dot(30,'#eaf5ff');dot(21,lin(x,27.9,43.5,64.1,64.5,'#4fb3ff','#0e62c9'));dot(11.5,'#eaf5ff');dot(5,lin(x,41.7,51.5,50.3,56.5,'#1f86ea','#0a4aa0'));
+  // the arrow on its own layer, so its shadow falls as one piece
+  const a=document.createElement('canvas');a.width=a.height=n;const y=a.getContext('2d');y.setTransform(...M);
+  y.lineCap='round';y.strokeStyle='#0a2f6b';y.lineWidth=5.5;y.beginPath();y.moveTo(47,53);y.lineTo(84,16);y.stroke();
+  y.fillStyle=lin(y,77.8,8.3,94.2,17.8,'#5ee08f','#0f8a44');y.fill(new Path2D('M76.5 9.5l4 9 9 4 6-6-9-4-4-9z'));
+  y.fillStyle='#0a2f6b';y.fill(new Path2D('M47 53l9.5-2.5-7-7z'));
+  x.setTransform(1,0,0,1,0,0);x.shadowColor='rgba(0,33,77,.45)';x.shadowBlur=5.2*k*f;x.shadowOffsetY=2.5*k*f;x.drawImage(a,0,0);
   return c.toDataURL('image/png');
 }
 const cvName=v=>{const m=String(v||'').match(/[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+?_CV(?:_v\d+)?(?![A-Za-z0-9])/);return m?m[0]:''};
@@ -2359,6 +2362,10 @@ html[data-pal="windows"] nav.tabs .badge,html[data-pal="windows"] nav.tabs a[ari
 }
 html[data-pal="windows"] button.kt{overflow-wrap:break-word}
 @media (prefers-reduced-transparency:reduce){html[data-pal="windows"] nav.tabs{background:var(--s2)}}
+</style>
+<style id="logo">
+.brand .mark.logo{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.brand .mark.logo svg{display:block;width:100%;height:100%;overflow:visible}
 </style>
 </body>
 </html>

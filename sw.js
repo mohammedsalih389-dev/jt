@@ -1,5 +1,5 @@
 // Job Tracker service worker: keeps the app shell for offline start. Airtable data always comes from the network.
-const CACHE = "jt-pages-v1";
+const CACHE = "jt-pages-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 const HOME = new URL("./index.html", self.registration.scope).href;
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
