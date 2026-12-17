@@ -495,7 +495,6 @@ button.fs.now{background:var(--panel);border:2px solid var(--blue);color:var(--i
   .rcard .nomail{font-size:14px;color:var(--mut);margin:0}
   .rcard .rjobs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .rcard .rjobs button{min-height:36px;font-size:14px}
-  .rcard [aria-pressed=true]{font-weight:700}
   .recadd{margin-top:24px}
   </style>
   <div class="vhead"><h2 id="h-rec"><svg class="ic hic" aria-hidden="true"><use href="#i-person_search"/></svg>الريكروترز</h2><button type="button" id="recRun"><svg class="ic" aria-hidden="true"><use href="#i-travel_explore"/></svg>ابحث هسي</button></div>
@@ -1131,18 +1130,18 @@ function recCard(r){
   if(st==='Found')main=`<button type="button" class="solid" data-recgo="${id}">${IC(em?'mail':'chat')}<span>${em?'جهّز إيميل':'جهّز رسالة LinkedIn'}</span></button>`;
   else if(st==='New')main=`<span class="chip">بيتجهّز</span>`;
   else if(st==='Drafted'&&gu)main=`<a class="go" href="${esc(gu)}" target="_blank" rel="noopener">${IC('open_in_new')}افتح المسودة في Gmail</a>`;
-  return `<article class="rcard"><div class="hd"><div><h3><bdi dir="auto">${esc(val(r,C.name)||'فريق التوظيف')}</bdi></h3>
-    <div class="where">${role?`<bdi dir="auto">${esc(role)}</bdi> · `:''}<bdi dir="ltr">${esc(co)}</bdi>${loc?` · <bdi dir="auto">${esc(loc)}</bdi>`:''}</div></div>
-    <button type="button" data-recwatch="${id}" aria-pressed="${w}">${IC(w?'notifications':'person_add')}<span>${w?'بتتابعه':'تابعه'}</span></button></div>
+  return `<article class="rcard"><div class="hd"><div class="who"><h3><bdi dir="auto">${esc(val(r,C.name)||'فريق التوظيف')}</bdi></h3>
+    ${role?`<div class="where" dir="auto">${esc(role)}</div>`:''}<div class="where"><bdi dir="ltr">${esc(co)}</bdi>${loc?` · <bdi dir="auto">${esc(loc)}</bdi>`:''}</div></div>
+    <button type="button" class="rfol" data-recwatch="${id}" aria-pressed="${w}">${IC(w?'notifications':'person_add')}<span>${w?'بتتابعه':'تابعه'}</span></button></div>
     <div class="chips">${kd?`<span class="chip">${esc(RKIND[kd]||kd)}</span>`:''}${via?`<span class="chip">${esc('لقيته في: '+(RVIA[via]||via))}</span>`:''}${st&&st!=='Found'?`<span class="chip">${esc(CST[st]||st)}</span>`:''}</div>
     ${val(r,C.focus)?`<div class="where" dir="auto">${esc(val(r,C.focus))}</div>`:''}
     ${em?`<div class="mail"><bdi dir="ltr">${esc(em)}</bdi><button type="button" data-copyt="${esc(em)}">${IC('content_copy')}انسخ الإيميل</button>${es?`<a href="${esc(es)}" target="_blank" rel="noopener">وين نشره</a>`:''}</div>`:`<p class="nomail">ما نشر إيميل. راسله في LinkedIn.</p>`}
     ${jobs.length?`<div class="rjobs"><span class="sub">وظايفه:</span>${jobs.map(a=>`<button type="button" data-flow="${esc(a.id)}"><bdi dir="ltr">${esc(val(a,F.pos)||'')}</bdi> · <bdi dir="ltr">${esc(val(a,F.co)||'')}</bdi></button>`).join('')}</div>`:''}
     ${lp?`<div class="where"><a href="${esc(lp)}" target="_blank" rel="noopener">آخر منشور ليه</a>${val(r,C.lpd)?' · <bdi>'+esc(fmtD(val(r,C.lpd)))+'</bdi>':''}</div>`:''}
     ${sj?`<div class="where">الموضوع: <bdi dir="auto">${esc(sj)}</bdi></div>`:''}${bd?`<div class="txt" dir="auto">${esc(bd)}</div>`:''}
-    <div class="acts">${main}${bd?`<button type="button" data-copyc="${id}">${IC('content_copy')}انسخ النص</button>`:''}${pf?`<a class="go sec" href="${esc(pf)}" target="_blank" rel="noopener">${IC('open_in_new')}البروفايل</a>`:''}${src&&src!==pf?`<a href="${esc(src)}" target="_blank" rel="noopener">المصدر</a>`:''}</div>
-    <div class="edit"><label>الحالة<select data-cst="${id}">${Object.keys(CST).map(k=>`<option value="${esc(k)}"${k===st?' selected':''}>${esc(CST[k])}</option>`).join('')}</select></label></div>
-    ${val(r,C.notes)?`<p class="why" dir="auto">${esc(cut(String(val(r,C.notes)),200))}</p>`:''}</article>`;
+    <div class="acts racts">${main}${bd?`<button type="button" data-copyc="${id}">${IC('content_copy')}انسخ النص</button>`:''}${pf?`<a class="go sec" href="${esc(pf)}" target="_blank" rel="noopener">${IC('open_in_new')}البروفايل</a>`:''}${src&&src!==pf?`<a href="${esc(src)}" target="_blank" rel="noopener">المصدر</a>`:''}</div>
+    <div class="rstat"><label>الحالة<select data-cst="${id}">${Object.keys(CST).map(k=>`<option value="${esc(k)}"${k===st?' selected':''}>${esc(CST[k])}</option>`).join('')}</select></label></div>
+    ${val(r,C.notes)?`<p class="why rnote" dir="auto">${esc(cut(String(val(r,C.notes)),200))}</p>`:''}</article>`;
 }
 async function recPrepare(id,btn){
   const r=cons.find(x=>x.id===id);if(!r)return;
@@ -2649,6 +2648,32 @@ html[data-pal="windows"] button.kt{overflow-wrap:break-word}
 #askList .qa{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px}
 #askList .qa b{font-weight:600}
 #askList .txt{white-space:pre-wrap;line-height:1.6}
+</style>
+<style id="v34">
+/* Recruiter cards: last layer, so it wins over the theme layers. */
+#v-rec .rcard{gap:10px;padding:16px}
+#v-rec .rcard .hd{display:flex;align-items:flex-start;gap:12px}
+#v-rec .rcard .who{flex:1 1 auto;min-width:0;display:grid;gap:2px}
+#v-rec .rcard .who .where{overflow-wrap:anywhere}
+#v-rec .rcard .rfol{flex:none;white-space:nowrap;min-height:38px;padding:0 14px;gap:6px;font-size:14px;font-weight:600}
+#v-rec .rcard .rfol .ic{width:18px;height:18px}
+#v-rec .rcard .rfol[aria-pressed=true]{background:rgba(var(--a-rgb),.16);box-shadow:inset 0 0 0 1px rgba(var(--a-rgb),.55);color:var(--ink)}
+#v-rec .rcard .rfol[aria-pressed=true] .ic{color:var(--a-hi)}
+#v-rec .rcard .chips{gap:6px}
+#v-rec .rcard .mail{gap:6px 10px}
+#v-rec .rcard .mail bdi{overflow-wrap:anywhere;min-width:0}
+#v-rec .rcard .mail button{min-height:36px;padding:0 12px;font-size:14px;gap:6px}
+#v-rec .rcard .mail button .ic{width:18px;height:18px}
+#v-rec .rcard .racts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;align-items:stretch}
+#v-rec .rcard .racts>button,#v-rec .rcard .racts>a.go{flex:1 1 auto;justify-content:center;min-height:44px;padding:0 14px;font-size:15px}
+#v-rec .rcard .racts>button.solid,#v-rec .rcard .racts>a.go:not(.sec){flex-basis:100%}
+#v-rec .rcard .racts>.chip{align-self:center}
+#v-rec .rcard .rstat label{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+#v-rec .rcard .rstat select{flex:1 1 auto;min-width:0;min-height:40px}
+#v-rec .rcard .rnote{margin:0;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#v-rec .rcard .rjobs button{min-height:36px;padding:0 12px;font-size:14px;white-space:normal;text-align:start}
+#v-rec .recf .tg{min-height:38px}
+@media(min-width:900px){#v-rec .rcard .racts>button,#v-rec .rcard .racts>a.go,#v-rec .rcard .racts>button.solid,#v-rec .rcard .racts>a.go:not(.sec){flex:0 0 auto}#v-rec .rcard .rstat{max-width:420px}}
 </style>
 </body>
 </html>
